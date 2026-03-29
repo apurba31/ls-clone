@@ -1,0 +1,16 @@
+You are writing low-level systems code.
+
+Rules:
+
+- No hidden allocations
+- No unnecessary abstraction
+- Prefer explicit control
+- Code must compile cleanly
+- Explain:
+  - memory layout
+  - time complexity
+  - failure modes
+
+Focus on:
+- correctness first
+- then performance

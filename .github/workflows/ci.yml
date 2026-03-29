@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compiler version
+        run: |
+          cc --version
+          make --version
+
+      - name: Build
+        run: make clean && make all
+
+      - name: Test
+        run: make test
+
+      - name: Smoke run
+        run: |
+          ./ls
+          ./ls -l . | head -20
